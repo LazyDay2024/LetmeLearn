@@ -3,17 +3,18 @@ from fastapi.responses import FileResponse, JSONResponse
 import os
 import shutil
 import uuid
+import json
 from fastapi.staticfiles import StaticFiles
-import json 
-import re
-import requests
-from ocr_service import extract_text_from_image_file
-from ai import ask_ai
+
 from pydantic import BaseModel
-from pypdf import PdfReader
+
+from ocr_service import extract_text_from_image_file
 from services.text_summarizer import summarize_long_text
-
-
+from services.pdf_service import process_pdf
+from services.wiki_service import search_wikipedia_text
+from services.study_service import analyze_and_summarize
+from utils.json_helpers import extract_json_from_text
+from ai import ask_ai
 
 class QuizRequest(BaseModel):
     summary: str
@@ -22,9 +23,6 @@ class QuizRequest(BaseModel):
     level: str = ""
     goal: str = ""
 
-# =========================
-# Config
-# =========================
 class WikiSearchRequest(BaseModel):
     key_search: list[str]
 
@@ -39,126 +37,25 @@ os.makedirs(UPLOAD_PDF, exist_ok=True)
 os.makedirs(UPLOAD_IMG, exist_ok=True)
 os.makedirs(UPLOAD_TEXT, exist_ok=True)
 
-
-# =========================
-# Helper Functions
-# =========================
-def is_probably_text_pdf(text, min_length=100):
-    return len(text.strip()) >= min_length
-
-
-def chunk_text(text, size=1500):
-    chunks = []
-
-    for i in range(0, len(text), size):
-        chunks.append(text[i:i + size])
-
-    return chunks
-
-
-def process_pdf(pdf_path):
-    extracted_text = extract_text_from_pdf(pdf_path)
-
-    if is_probably_text_pdf(extracted_text):
-        return {
-            "mode": "text",
-            "text": extracted_text
-        }
-    else:
-        return {
-            "mode": "unsupported_scanned_pdf",
-            "text": ""
-        }
-
-
-def extract_text_from_pdf(pdf_path):
-    reader = PdfReader(pdf_path)
-    text = ""
-
-    for page in reader.pages:
-        page_text = page.extract_text()
-        if page_text:
-            text += page_text + "\n"
-
-    return text
-
-
-
-
-
-
-def generate_key_search(raw_text: str):
-    cleaned_text = raw_text.strip()
-
-    if len(cleaned_text) > 4000:
-        cleaned_text = cleaned_text[:4000]
-
-    prompt = f"""
-You are an AI assistant that helps students study.
-
-Your task:
-1. Fix unclear OCR text if needed
-2. Understand the main topic
-3. Generate short search keywords for Wikipedia
-
-Rules:
-- Reply in JSON only
-- Use simple keyword/topic phrases
-- Maximum 5 keywords
-- Keywords should be suitable for Wikipedia search
-- If the content is Thai, you may return Thai or English keywords depending on what is best for searching
-
-Format:
-{{
-  "key_search": ["keyword1", "keyword2", "keyword3"]
-}}
-
-Text:
-{cleaned_text}
-"""
-
-    ai_response = ask_ai(prompt)
-    try:
-        parsed = extract_json_from_text(ai_response)
-        return parsed.get("key_search", [])
-    except:
-        return []
-
-def search_wikipedia_text(title: str, max_chars: int = 3000):
-    url = "https://en.wikipedia.org/w/api.php"
-
-    params = {
-        "action": "query",
-        "format": "json",
-        "prop": "extracts",
-        "titles": title,
-        "explaintext": 1,
-        "redirects": 1
-    }
-
-    headers = {
-        "User-Agent": "LetMeLearnBot/1.0 (Ryu educational project)"
-    }
-
-    response = requests.get(url, params=params, headers=headers, timeout=15)
-    response.raise_for_status()
-
-    data = response.json()
-    pages = data["query"]["pages"]
-    page = next(iter(pages.values()))
-
-    text = page.get("extract", "").strip()
-
-    if not text:
-        return None
-
-    return text[:max_chars]
-
 app.mount("/static", StaticFiles(directory="static"), name="static")
+
 # =========================
 # Routes
 # =========================
 
+@app.get("/")
+def home():
+    file_path = os.path.join(os.path.dirname(__file__), "index.html")
+    return FileResponse(file_path)
+
+@app.get("/result")
+def result_page():
+    return FileResponse("result.html")
+
+@app.get("/quiz")
+def quiz_page():
+    file_path = os.path.join(os.path.dirname(__file__), "quiz.html")
+    return FileResponse(file_path)
 
 @app.post("/ocr")
 async def ocr(file: UploadFile = File(...)):
@@ -168,15 +65,6 @@ async def ocr(file: UploadFile = File(...)):
         "filename": file.filename,
         "text": text
     }
-
-@app.get("/result")
-def result_page():
-    return FileResponse("result.html")
-@app.get("/")
-def home():
-    file_path = os.path.join(os.path.dirname(__file__), "index.html")
-    return FileResponse(file_path)
-
 
 @app.post("/submit")
 async def submit_data(
@@ -198,7 +86,6 @@ async def submit_data(
             f.write(text_content)
 
         main_text = (text_content or "").strip()
-
         if len(main_text) > 20000:
             main_text = main_text[:20000]
 
@@ -221,7 +108,6 @@ async def submit_data(
             extracted_text = extract_text_from_image_file(f.read())
 
         main_text = extracted_text
-
         extra_info = {
             "type": "image",
             "filename": filename,
@@ -245,7 +131,6 @@ async def submit_data(
             return {"error": "PDF แบบสแกนยังไม่รองรับในเวอร์ชันนี้"}
 
         main_text = pdf_text
-
         extra_info = {
             "type": "pdf",
             "filename": filename,
@@ -257,59 +142,10 @@ async def submit_data(
         return {"error": "Invalid data type"}
 
     # -------------------------
-    # 2) สร้าง keyword สำหรับ search
-    # -------------------------
-    key_search = generate_key_search(main_text)
-
-    print("\n====== KEY SEARCH ======")
-    print(key_search)
-    print("========================\n")
-
-    # -------------------------
-    # 3) ยิง Wikipedia จาก keyword
-    # -------------------------
-    wiki_contents = []
-
-    for keyword in key_search[:3]:
-        try:
-            wiki_text = search_wikipedia_text(keyword, max_chars=3000)
-            if wiki_text:
-                wiki_contents.append(f"[{keyword}]\n{wiki_text}")
-        except Exception as e:
-            print(f"Wikipedia error for '{keyword}': {e}")
-
-    # -------------------------
-    # 4) รวมข้อความ + config จากหน้าแรก
-    # -------------------------
-    study_config = []
-
-    if topic.strip():
-        study_config.append(f"หัวข้อที่อยากเรียน: {topic.strip()}")
-
-    if level.strip():
-        study_config.append(f"ระดับผู้เรียน: {level.strip()}")
-
-    if goal.strip():
-        study_config.append(f"สิ่งที่ยังไม่เข้าใจ / อยากให้เน้น: {goal.strip()}")
-
-    combined_context = main_text
-
-    if wiki_contents:
-        combined_context += "\n\nข้อมูลเพิ่มเติมจาก Wikipedia:\n\n" + "\n\n".join(wiki_contents)
-
-    if study_config:
-        combined_context = (
-            "ข้อมูลสำหรับปรับการสรุป:\n"
-            + "\n".join(study_config)
-            + "\n\nเนื้อหาสำหรับสรุป:\n"
-            + combined_context
-        )
-
-    # -------------------------
-    # 5) สรุปเนื้อหา
+    # 2) วิเคราะห์เนื้อหาและค้นหาข้อมูลเพิ่มเติม
     # -------------------------
     try:
-        summary = summarize_long_text(combined_context)
+        analysis_result = analyze_and_summarize(main_text, topic, level, goal)
     except ValueError as e:
         return JSONResponse(
             status_code=429,
@@ -322,22 +158,19 @@ async def submit_data(
         )
 
     # -------------------------
-    # 6) ส่งผลกลับ
+    # 3) ส่งผลกลับ
     # -------------------------
     return {
         **extra_info,
-        "key_search": key_search,
-        "wiki_count": len(wiki_contents),
-        "summary": summary,
+        "key_search": analysis_result["key_search"],
+        "wiki_count": analysis_result["wiki_count"],
+        "summary": analysis_result["summary"],
         "topic": topic,
         "level": level,
         "goal": goal
     }
 
-    
 
-
-    
 @app.post("/wiki_search")
 async def wiki_search(data: WikiSearchRequest):
     key_search = data.key_search
@@ -369,22 +202,6 @@ async def wiki_search(data: WikiSearchRequest):
         "results": results
     }
 
-def extract_json_from_text(text: str):
-    start = text.find("{")
-    end = text.rfind("}")
-
-    if start == -1 or end == -1:
-        raise ValueError("ไม่พบ JSON")
-
-    json_str = text[start:end + 1]
-
-    # ลบ code block
-    json_str = json_str.replace("```json", "").replace("```", "")
-
-    # แก้ปัญหา } { → },{
-    json_str = re.sub(r"}\s*{", "},{", json_str)
-
-    return json.loads(json_str)
 
 @app.post("/generate_quiz")
 async def generate_quiz(data: QuizRequest):
@@ -395,13 +212,10 @@ async def generate_quiz(data: QuizRequest):
     goal = data.goal
 
     extra_context = []
-
     if topic.strip():
         extra_context.append(f"หัวข้อที่อยากเรียน: {topic.strip()}")
-
     if level.strip():
         extra_context.append(f"ระดับผู้เรียน: {level.strip()}")
-
     if goal.strip():
         extra_context.append(f"สิ่งที่ยังไม่เข้าใจ / อยากให้เน้น: {goal.strip()}")
 
@@ -441,34 +255,13 @@ Format JSON:
 
     ai_response = ask_ai(prompt)
 
-    print("\n================ AI RAW TEXT =================")
-    print(ai_response)
-    print("=============================================\n")
-
     try:
         quiz_json = extract_json_from_text(ai_response)
-
-        print("\n================ EXTRACTED JSON =================")
-        print(json.dumps(quiz_json, indent=2, ensure_ascii=False))
-        print("=================================================\n")
-
         return {
             "questions": quiz_json.get("questions", [])
         }
-
     except Exception as e:
         return JSONResponse(
             status_code=500,
             content={"error": "Quiz JSON parse failed", "details": str(e)}
         )
-
-
-
-
-
-@app.get("/quiz")
-def quiz_page():
-    file_path = os.path.join(os.path.dirname(__file__), "quiz.html")
-    return FileResponse(file_path)
-
-#letmeFix: 12.36
