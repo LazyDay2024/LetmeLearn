@@ -153,7 +153,7 @@ function gradeQuiz() {
 
 // text goes in via append() so AI-generated strings are never parsed as HTML
 function withIcon(el, name, text) {
-  el.innerHTML = `<svg class="i"><use href="static/icons.svg#${name}"/></svg> `;
+  el.innerHTML = `<svg class="i" width="1.2em" height="1.2em"><use href="static/icons.svg?v=2#${name}"/></svg> `;
   el.append(text);
 }
 

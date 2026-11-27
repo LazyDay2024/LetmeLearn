@@ -6,32 +6,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LetMeLearn - Quiz</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="static/style.css">
+  <link rel="stylesheet" href="static/style.css?v=2">
   <link rel="icon" type="image/png" href="/static/favicon.png">
-  <script src="static/theme.js"></script>
+  <script src="static/theme.js?v=2"></script>
 </head>
 
 <body>
   <div class="container">
-    <button class="back-nav-btn" id="topBackBtn" title="ย้อนกลับ"><svg class="i"><use href="static/icons.svg#chevron-left"/></svg></button>
-    <button class="theme-toggle" id="themeToggleBtn"><svg class="i"><use href="static/icons.svg#moon"/></svg></button>
-    <h1><svg class="i"><use href="static/icons.svg#clipboard"/></svg> แบบทดสอบ</h1>
+    <button class="back-nav-btn" id="topBackBtn" title="ย้อนกลับ"><svg class="i" width="1.2em" height="1.2em"><use href="static/icons.svg?v=2#chevron-left"/></svg></button>
+    <button class="theme-toggle" id="themeToggleBtn"><svg class="i" width="1.2em" height="1.2em"><use href="static/icons.svg?v=2#moon"/></svg></button>
+    <h1><svg class="i" width="1.2em" height="1.2em"><use href="static/icons.svg?v=2#clipboard"/></svg> แบบทดสอบ</h1>
     <div class="subtitle">เลือกคำตอบให้ครบ แล้วกดส่งคำตอบ</div>
 
     <div id="quizContainer"></div>
 
     <div class="quiz-footer-actions">
-      <button class="quiz-btn" id="submitQuizBtn" type="button"><svg class="i"><use href="static/icons.svg#check-circle"/></svg> ส่งคำตอบ</button>
-      <button class="close-btn" id="backToResultBtn" type="button"><svg class="i"><use href="static/icons.svg#arrow-left"/></svg> ย้อนกลับ</button>
+      <button class="quiz-btn" id="submitQuizBtn" type="button"><svg class="i" width="1.2em" height="1.2em"><use href="static/icons.svg?v=2#check-circle"/></svg> ส่งคำตอบ</button>
+      <button class="close-btn" id="backToResultBtn" type="button"><svg class="i" width="1.2em" height="1.2em"><use href="static/icons.svg?v=2#arrow-left"/></svg> ย้อนกลับ</button>
     </div>
 
     <div id="scoreBox" class="score-box" style="display: none;"></div>
 
     <!-- Error Card (Hidden by default) -->
     <div id="errorCard" class="error-card" style="display: none;">
-      <h2 style="margin-top:0;">อ๊ะ! ระบบขัดข้องนิดหน่อย <svg class="i"><use href="static/icons.svg#bot"/></svg></h2>
+      <h2 style="margin-top:0;">อ๊ะ! ระบบขัดข้องนิดหน่อย <svg class="i" width="1.2em" height="1.2em"><use href="static/icons.svg?v=2#bot"/></svg></h2>
       <p>ดูเหมือนว่า AI จะส่งข้อมูลที่ระบบอ่านไม่ออก โปรดลองสร้างใหม่อีกครั้งนะครับ</p>
-      <button class="quiz-btn" id="retryBtn" type="button" style="margin-top: 10px;"><svg class="i"><use href="static/icons.svg#refresh"/></svg> ลองสร้างข้อสอบใหม่อีกครั้ง</button>
+      <button class="quiz-btn" id="retryBtn" type="button" style="margin-top: 10px;"><svg class="i" width="1.2em" height="1.2em"><use href="static/icons.svg?v=2#refresh"/></svg> ลองสร้างข้อสอบใหม่อีกครั้ง</button>
     </div>
 
   </div>
@@ -39,20 +39,20 @@
   <!-- Fullscreen Score Modal Overlay -->
   <div class="modal-overlay" id="scoreModalOverlay">
     <div class="score-modal">
-      <h2><svg class="i"><use href="static/icons.svg#trophy"/></svg> สรุปคะแนนของคุณ</h2>
+      <h2><svg class="i" width="1.2em" height="1.2em"><use href="static/icons.svg?v=2#trophy"/></svg> สรุปคะแนนของคุณ</h2>
       <div class="score-circle">
         <span id="modalScoreText">0/0</span>
       </div>
       <p id="modalFeedbackText" class="feedback-text">ทำได้ดีมาก!</p>
       <div class="score-modal-actions">
-        <button class="quiz-btn" id="tryAgainBtn" type="button"><svg class="i"><use href="static/icons.svg#refresh"/></svg> ทำข้อสอบอีกครั้ง</button>
-        <button class="close-btn" id="newQuizBtn" type="button"><svg class="i"><use href="static/icons.svg#sparkles"/></svg> สร้าง Quiz ใหม่</button>
+        <button class="quiz-btn" id="tryAgainBtn" type="button"><svg class="i" width="1.2em" height="1.2em"><use href="static/icons.svg?v=2#refresh"/></svg> ทำข้อสอบอีกครั้ง</button>
+        <button class="close-btn" id="newQuizBtn" type="button"><svg class="i" width="1.2em" height="1.2em"><use href="static/icons.svg?v=2#sparkles"/></svg> สร้าง Quiz ใหม่</button>
       </div>
-      <button class="outline-btn" id="viewAnswersBtn" type="button"><svg class="i"><use href="static/icons.svg#eye"/></svg> ปิดหน้าต่างนี้เพื่อดูเฉลย</button>
+      <button class="outline-btn" id="viewAnswersBtn" type="button"><svg class="i" width="1.2em" height="1.2em"><use href="static/icons.svg?v=2#eye"/></svg> ปิดหน้าต่างนี้เพื่อดูเฉลย</button>
     </div>
   </div>
 
-  <script src="static/quiz.js"></script>
+  <script src="static/quiz.js?v=2"></script>
 </body>
 
 </html>

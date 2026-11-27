@@ -6,30 +6,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LetMeLearn - Summary</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="static/style.css" />
+  <link rel="stylesheet" href="static/style.css?v=2" />
   <link rel="icon" type="image/png" href="/static/favicon.png">
-  <script src="static/theme.js"></script>
+  <script src="static/theme.js?v=2"></script>
 </head>
 
 <body>
   <div class="container">
-    <button class="back-nav-btn" id="topBackBtn" title="ย้อนกลับ"><svg class="i"><use href="static/icons.svg#chevron-left"/></svg></button>
-    <button class="theme-toggle" id="themeToggleBtn"><svg class="i"><use href="static/icons.svg#moon"/></svg></button>
-    <h1><svg class="i"><use href="static/icons.svg#rocket"/></svg> สร้างแบบทดสอบ</h1>
+    <button class="back-nav-btn" id="topBackBtn" title="ย้อนกลับ"><svg class="i" width="1.2em" height="1.2em"><use href="static/icons.svg?v=2#chevron-left"/></svg></button>
+    <button class="theme-toggle" id="themeToggleBtn"><svg class="i" width="1.2em" height="1.2em"><use href="static/icons.svg?v=2#moon"/></svg></button>
+    <h1><svg class="i" width="1.2em" height="1.2em"><use href="static/icons.svg?v=2#rocket"/></svg> สร้างแบบทดสอบ</h1>
     <div class="subtitle">ตั้งค่าเงื่อนไขสำหรับสร้าง Quiz ที่ออกแบบมาเพื่อคุณ</div>
 
     <div id="summarySectionContainer" style="display: none;">
-      <h2 class="section-title" style="margin-top: 20px;"><svg class="i"><use href="static/icons.svg#clipboard"/></svg> สรุปเนื้อหา</h2>
+      <h2 class="section-title" style="margin-top: 20px;"><svg class="i" width="1.2em" height="1.2em"><use href="static/icons.svg?v=2#clipboard"/></svg> สรุปเนื้อหา</h2>
       <div class="summary-box" id="summaryText">กำลังโหลดข้อมูล...</div>
     </div>
 
-    <h2 class="section-title"><svg class="i"><use href="static/icons.svg#sliders"/></svg> ตั้งค่าการสร้าง Quiz</h2>
+    <h2 class="section-title"><svg class="i" width="1.2em" height="1.2em"><use href="static/icons.svg?v=2#sliders"/></svg> ตั้งค่าการสร้าง Quiz</h2>
 
 
     <div class="field">
       <label for="quizCount">
-        <svg class="i"><use href="static/icons.svg#chart"/></svg> ต้องการ Quiz กี่ข้อ
-        <span class="tooltip-icon" data-tooltip="ไม่เกิน 20 ข้อกำลังดีครับ และอย่าลืมว่าข้อเยอะ AI ก็จะใช้เวลาสร้างนานขึ้น"><svg class="i"><use href="static/icons.svg#help"/></svg></span>
+        <svg class="i" width="1.2em" height="1.2em"><use href="static/icons.svg?v=2#chart"/></svg> ต้องการ Quiz กี่ข้อ
+        <span class="tooltip-icon" data-tooltip="ไม่เกิน 20 ข้อกำลังดีครับ และอย่าลืมว่าข้อเยอะ AI ก็จะใช้เวลาสร้างนานขึ้น"><svg class="i" width="1.2em" height="1.2em"><use href="static/icons.svg?v=2#help"/></svg></span>
       </label>
       <div class="number-input-wrapper">
         <button type="button" class="num-btn" id="decreaseBtn">−</button>
@@ -40,20 +40,20 @@
 
     <div class="quiz-actions">
       <button class="quiz-btn" id="generateBtn" type="button">
-        <span id="generateBtnText"><svg class="i"><use href="static/icons.svg#rocket"/></svg> Generate Quiz</span>
+        <span id="generateBtnText"><svg class="i" width="1.2em" height="1.2em"><use href="static/icons.svg?v=2#rocket"/></svg> Generate Quiz</span>
       </button>
-      <button class="close-btn" id="backBtn" type="button"><svg class="i"><use href="static/icons.svg#arrow-left"/></svg> ย้อนกลับ</button>
+      <button class="close-btn" id="backBtn" type="button"><svg class="i" width="1.2em" height="1.2em"><use href="static/icons.svg?v=2#arrow-left"/></svg> ย้อนกลับ</button>
     </div>
     
     <!-- Loading Overlay -->
     <div class="loading-overlay" id="loadingOverlay">
       <div class="spinner"></div>
       <div class="loading-text">กำลังให้ AI สร้างแบบทดสอบ...</div>
-      <div class="loading-subtext">อาจใช้เวลาสักครู่ โหมดดรอปโชว์รอแป๊บ! <svg class="i"><use href="static/icons.svg#coffee"/></svg></div>
+      <div class="loading-subtext">อาจใช้เวลาสักครู่ โหมดดรอปโชว์รอแป๊บ! <svg class="i" width="1.2em" height="1.2em"><use href="static/icons.svg?v=2#coffee"/></svg></div>
     </div>
   </div>
 
-  <script src="static/result.js"></script>
+  <script src="static/result.js?v=2"></script>
 </body>
 
 </html>

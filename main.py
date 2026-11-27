@@ -29,6 +29,13 @@ class WikiSearchRequest(BaseModel):
 
 app = FastAPI()
 
+# Revalidate every time so a Render deploy never serves stale CSS/JS from browser cache.
+@app.middleware("http")
+async def no_cache(request, call_next):
+    response = await call_next(request)
+    response.headers["Cache-Control"] = "no-cache"
+    return response
+
 UPLOAD_PDF = "pdfuploads"
 UPLOAD_IMG = "imageuploads"
 UPLOAD_TEXT = "textuploads"
