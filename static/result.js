@@ -73,7 +73,7 @@ generateBtn.addEventListener("click", async function () {
     alert("สร้าง Quiz ไม่สำเร็จ");
   } finally {
     generateBtn.disabled = false;
-    generateBtn.innerHTML = "🚀 Generate Quiz";
+    generateBtn.innerHTML = `<svg class="i"><use href="static/icons.svg#rocket"/></svg> Generate Quiz`;
     if (loadingOverlay) loadingOverlay.style.display = "none";
   }
 });

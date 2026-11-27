@@ -13,23 +13,23 @@
 
 <body>
   <div class="container">
-    <button class="back-nav-btn" id="topBackBtn" title="ย้อนกลับ">❮</button>
-    <button class="theme-toggle" id="themeToggleBtn">🌙</button>
-    <h1>🚀 สร้างแบบทดสอบ</h1>
+    <button class="back-nav-btn" id="topBackBtn" title="ย้อนกลับ"><svg class="i"><use href="static/icons.svg#chevron-left"/></svg></button>
+    <button class="theme-toggle" id="themeToggleBtn"><svg class="i"><use href="static/icons.svg#moon"/></svg></button>
+    <h1><svg class="i"><use href="static/icons.svg#rocket"/></svg> สร้างแบบทดสอบ</h1>
     <div class="subtitle">ตั้งค่าเงื่อนไขสำหรับสร้าง Quiz ที่ออกแบบมาเพื่อคุณ</div>
 
     <div id="summarySectionContainer" style="display: none;">
-      <h2 class="section-title" style="margin-top: 20px;">📝 สรุปเนื้อหา</h2>
+      <h2 class="section-title" style="margin-top: 20px;"><svg class="i"><use href="static/icons.svg#clipboard"/></svg> สรุปเนื้อหา</h2>
       <div class="summary-box" id="summaryText">กำลังโหลดข้อมูล...</div>
     </div>
 
-    <h2 class="section-title">⚙️ ตั้งค่าการสร้าง Quiz</h2>
+    <h2 class="section-title"><svg class="i"><use href="static/icons.svg#sliders"/></svg> ตั้งค่าการสร้าง Quiz</h2>
 
 
     <div class="field">
       <label for="quizCount">
-        📊 ต้องการ Quiz กี่ข้อ
-        <span class="tooltip-icon" data-tooltip="ไม่เกิน 20 ข้อกำลังดีครับ และอย่าลืมว่าข้อเยอะ AI ก็จะใช้เวลาสร้างนานขึ้น">❔</span>
+        <svg class="i"><use href="static/icons.svg#chart"/></svg> ต้องการ Quiz กี่ข้อ
+        <span class="tooltip-icon" data-tooltip="ไม่เกิน 20 ข้อกำลังดีครับ และอย่าลืมว่าข้อเยอะ AI ก็จะใช้เวลาสร้างนานขึ้น"><svg class="i"><use href="static/icons.svg#help"/></svg></span>
       </label>
       <div class="number-input-wrapper">
         <button type="button" class="num-btn" id="decreaseBtn">−</button>
@@ -40,16 +40,16 @@
 
     <div class="quiz-actions">
       <button class="quiz-btn" id="generateBtn" type="button">
-        <span id="generateBtnText">🚀 Generate Quiz</span>
+        <span id="generateBtnText"><svg class="i"><use href="static/icons.svg#rocket"/></svg> Generate Quiz</span>
       </button>
-      <button class="close-btn" id="backBtn" type="button">⬅️ ย้อนกลับ</button>
+      <button class="close-btn" id="backBtn" type="button"><svg class="i"><use href="static/icons.svg#arrow-left"/></svg> ย้อนกลับ</button>
     </div>
     
     <!-- Loading Overlay -->
     <div class="loading-overlay" id="loadingOverlay">
       <div class="spinner"></div>
       <div class="loading-text">กำลังให้ AI สร้างแบบทดสอบ...</div>
-      <div class="loading-subtext">อาจใช้เวลาสักครู่ โหมดดรอปโชว์รอแป๊บ! ☕️</div>
+      <div class="loading-subtext">อาจใช้เวลาสักครู่ โหมดดรอปโชว์รอแป๊บ! <svg class="i"><use href="static/icons.svg#coffee"/></svg></div>
     </div>
   </div>
 

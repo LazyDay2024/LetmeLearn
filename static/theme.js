@@ -17,9 +17,9 @@ const applyTheme = (theme) => {
   const themeBtn = document.getElementById('themeToggleBtn');
   if (themeBtn) {
     if (theme === 'dark') {
-      themeBtn.innerHTML = '☀️';
+      themeBtn.innerHTML = '<svg class="i"><use href="static/icons.svg#sun"/></svg>';
     } else {
-      themeBtn.innerHTML = '🌙';
+      themeBtn.innerHTML = '<svg class="i"><use href="static/icons.svg#moon"/></svg>';
     }
   }
 };

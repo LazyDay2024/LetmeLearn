@@ -133,11 +133,11 @@ function gradeQuiz() {
         score++;
         selected.closest('.choice-item').classList.add('correct-choice');
         resultBox.className = "answer-result correct";
-        resultBox.textContent = `ถูกต้อง ✓`;
+        withIcon(resultBox, 'check', 'ถูกต้อง');
       } else {
         selected.closest('.choice-item').classList.add('incorrect-choice');
         resultBox.className = "answer-result incorrect";
-        resultBox.textContent = `ผิด ✗ คำตอบที่ถูกคือ: ${correctAnswerStr}`;
+        withIcon(resultBox, 'x', `ผิด คำตอบที่ถูกคือ: ${correctAnswerStr}`);
       }
     } else {
       resultBox.className = "answer-result incorrect";
@@ -151,6 +151,12 @@ function gradeQuiz() {
   showScoreModal(score, questions.length);
 }
 
+// text goes in via append() so AI-generated strings are never parsed as HTML
+function withIcon(el, name, text) {
+  el.innerHTML = `<svg class="i"><use href="static/icons.svg#${name}"/></svg> `;
+  el.append(text);
+}
+
 function showScoreModal(score, total) {
   const modal = document.getElementById("scoreModalOverlay");
   const scoreText = document.getElementById("modalScoreText");
@@ -160,13 +166,13 @@ function showScoreModal(score, total) {
   
   const percentage = (score / total) * 100;
   if (percentage === 100) {
-    feedbackText.textContent = "เก่งมาก! ถูกหมดเลย 🎉";
+    withIcon(feedbackText, "trophy", "เก่งมาก! ถูกหมดเลย");
   } else if (percentage >= 70) {
-    feedbackText.textContent = "ทำได้ดีมากครับ! 👍";
+    withIcon(feedbackText, "thumbs-up", "ทำได้ดีมากครับ!");
   } else if (percentage >= 50) {
-    feedbackText.textContent = "ผ่านเกณฑ์! พยายามอีกนิดนะ ✌️";
+    withIcon(feedbackText, "star", "ผ่านเกณฑ์! พยายามอีกนิดนะ");
   } else {
-    feedbackText.textContent = "ไม่เป็นไรนะ ลองทบทวนเนื้อหาแล้วทำใหม่ดู! 💪";
+    withIcon(feedbackText, "flame", "ไม่เป็นไรนะ ลองทบทวนเนื้อหาแล้วทำใหม่ดู!");
   }
 
   modal.style.display = "flex";
