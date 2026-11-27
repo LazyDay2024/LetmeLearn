@@ -590,6 +590,30 @@ body.dark-mode .score-box {
   padding: 36px 28px 28px;
   text-align: center;
   animation: popIn 0.25s ease-out;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 3px 0 var(--border);
+  cursor: pointer;
+}
+
+.modal-close:active {
+  transform: translateY(3px);
+  box-shadow: none;
 }
 
 .score-modal h2 {
